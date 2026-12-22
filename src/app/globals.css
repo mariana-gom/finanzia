@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+body { background: #f5f8f8; color: #132e37; font-family: system-ui, sans-serif; }
+button { cursor: pointer; }
+input { min-width: 0; width: 100%; outline: none; }
+label:focus-within > span { border-color: #059669; box-shadow: 0 0 0 3px #d1fae5; }

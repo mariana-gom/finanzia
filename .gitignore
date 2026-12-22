@@ -11,3 +11,4 @@ supabase/.branches/
 *.log
 *.pem
 .DS_Store
+next-env.d.ts
