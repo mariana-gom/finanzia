@@ -1,0 +1,13 @@
+.env*
+!.env.example
+node_modules/
+.next/
+out/
+coverage/
+.vercel/
+supabase/.temp/
+supabase/.branches/
+*.tsbuildinfo
+*.log
+*.pem
+.DS_Store
