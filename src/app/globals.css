@@ -1,6 +1,125 @@
 @import "tailwindcss";
 
-body { background: #f5f8f8; color: #132e37; font-family: system-ui, sans-serif; }
-button { cursor: pointer; }
-input { min-width: 0; width: 100%; outline: none; }
-label:focus-within > span { border-color: #059669; box-shadow: 0 0 0 3px #d1fae5; }
+body {
+  background: #f5f8f8;
+  color: #132e37;
+  font-family: system-ui, sans-serif;
+}
+button {
+  cursor: pointer;
+}
+input {
+  min-width: 0;
+}
+label > span input {
+  width: 100%;
+  outline: none;
+}
+label:focus-within > span {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px #d1fae5;
+}
+@layer components {
+  .access {
+    @apply min-h-screen flex flex-col items-center justify-center gap-7 p-5;
+    background:
+      radial-gradient(ellipse at 5% 0%, #d0f7e9, transparent 52%), #f5f8f8;
+  }
+  .identity {
+    @apply flex items-center gap-2 font-bold tracking-widest text-lg;
+  }
+  .identity svg {
+    @apply bg-emerald-700 text-white rounded-xl p-2 size-10;
+  }
+  .sheet,
+  dialog {
+    @apply bg-white border border-slate-200 rounded-3xl p-6 min-w-0 shadow-sm;
+    overflow-wrap: anywhere;
+  }
+  .access .sheet,
+  dialog {
+    @apply w-full max-w-md p-7;
+  }
+  dialog {
+    @apply m-auto text-slate-800 max-h-[92dvh] max-w-[min(92vw,28rem)];
+  }
+  dialog::backdrop {
+    background: #08283688;
+  }
+  h1 {
+    @apply font-semibold text-3xl tracking-tight;
+  }
+  h2 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+  .sheet p,
+  dialog p {
+    @apply text-sm text-slate-600 mt-1;
+  }
+  .sheet .eyebrow {
+    @apply text-emerald-700 uppercase tracking-wider text-xs font-semibold mb-2;
+  }
+  .sheet strong {
+    @apply block text-3xl font-semibold tracking-tight tabular-nums mt-2;
+  }
+  .darkcard {
+    @apply text-white border-none;
+    background: linear-gradient(115deg, #102e39, #126857);
+  }
+  .darkcard p {
+    @apply text-emerald-50;
+  }
+  .access form,
+  dialog form {
+    @apply grid gap-4 mt-5;
+  }
+  .access label,
+  dialog label {
+    @apply text-sm font-medium;
+  }
+  .access input,
+  dialog input:not([type="checkbox"]),
+  select,
+  input[type="month"] {
+    @apply w-full mt-1.5 block rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base font-normal focus:ring-2 focus:ring-emerald-600;
+  }
+  input[type="month"],
+  input[type="checkbox"] {
+    @apply w-auto;
+  }
+  .primary,
+  .link {
+    @apply flex items-center justify-center gap-2 font-semibold text-sm;
+  }
+  .primary {
+    @apply rounded-xl px-4 py-3 text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60;
+  }
+  .link {
+    @apply text-emerald-700;
+  }
+  .access .link {
+    @apply mt-4 mx-auto;
+  }
+  p[role="alert"] {
+    @apply text-red-700 mt-3;
+  }
+  nav {
+    @apply flex gap-2 flex-wrap my-7;
+  }
+  nav button {
+    @apply rounded-full text-sm px-3 py-2 font-medium;
+  }
+  nav button[aria-pressed="true"] {
+    @apply bg-slate-900 text-white;
+  }
+  .line,
+  .section-title {
+    @apply flex justify-between gap-2 flex-wrap items-center;
+  }
+  .line {
+    @apply py-3 border-t border-slate-100 text-sm;
+  }
+  .section-title {
+    @apply mb-4;
+  }
+}
